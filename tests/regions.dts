@@ -1,0 +1,29 @@
+/dts-v1/;
+/ {
+    #address-cells = <2>;
+    #size-cells = <2>;
+    soc@100000000 {
+        #address-cells = <1>;
+        #size-cells = <1>;
+        ranges = <0x1000 1 0 0x1000>;
+        bridge@1200 {
+            #address-cells = <1>;
+            #size-cells = <1>;
+            ranges = <0 0x1200 0x100>;
+            timer@10 { reg = <0x10 7>, <0x40 0x23>; };
+            outside@ff { reg = <0xff 2>; };
+            disabled@a0 { status = "disabled"; reg = <0xa0 4>; };
+        };
+    };
+    identity {
+        #address-cells = <2>;
+        #size-cells = <2>;
+        ranges;
+        uart@1,4000 { reg = <1 0x4000 0 0x11>; };
+    };
+    private-bus {
+        #address-cells = <1>;
+        #size-cells = <1>;
+        local@400 { reg = <0x400 8>; };
+    };
+};
